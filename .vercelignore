@@ -1,0 +1,8 @@
+test
+scripts
+docs
+.github
+test-results
+node_modules
+*.md
+!prompts/*.md

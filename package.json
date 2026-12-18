@@ -1,0 +1,21 @@
+{
+  "name": "fm1-firmware-review",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public web service that reviews whether an M-VAVE FM-1 firmware is safe to install, using the visitor's own provider key.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.mjs",
+    "gate": "node scripts/gate.mjs",
+    "mutations": "node scripts/mutations.mjs",
+    "test:e2e": "playwright test",
+    "test:bundle": "bash scripts/bundle-check.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

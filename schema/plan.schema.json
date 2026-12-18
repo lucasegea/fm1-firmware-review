@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FM-1 firmware review plan",
+  "description": "The nine desktop plan keys (investigar-firmware.sh) plus one web key. The desktop app ignores web.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["firmware", "veredicto", "nota", "instalador", "rescate", "antes", "durante", "despues", "si_falla", "web"],
+  "properties": {
+    "firmware": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "veredicto": { "type": "string", "enum": ["INSTALAR", "INSTALAR CON CUIDADO", "NO INSTALAR"] },
+    "nota": { "type": "string", "maxLength": 2000 },
+    "instalador": { "type": "string", "maxLength": 1000 },
+    "rescate": { "type": "string", "maxLength": 1000 },
+    "antes": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["texto", "url"],
+        "properties": {
+          "texto": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "url": { "type": "string", "maxLength": 2048, "pattern": "^(https?://[^\\s]+)?$" }
+        }
+      }
+    },
+    "durante": { "$ref": "#/$defs/lineas" },
+    "despues": { "$ref": "#/$defs/lineas" },
+    "si_falla": { "$ref": "#/$defs/lineas" },
+    "web": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "revisado", "proveedor", "fuentes", "fuentes_descartadas", "aviso", "incompleto", "autor_leido", "comunidad_leida"],
+      "properties": {
+        "schema_version": { "type": "integer", "const": 1 },
+        "revisado": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$" },
+        "proveedor": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "fuentes": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["titulo", "url"],
+            "properties": {
+              "titulo": { "type": "string", "minLength": 1, "maxLength": 300 },
+              "url": { "type": "string", "minLength": 1, "maxLength": 2048, "pattern": "^https?://[^\\s]+$" }
+            }
+          }
+        },
+        "fuentes_descartadas": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "type": "string", "maxLength": 2048 }
+        },
+        "aviso": {
+          "type": "string",
+          "const": "Esto es una investigación, no una instrucción de flashear. Puede estar incompleta o equivocada. Vos decidís y asumís el riesgo: revisá las fuentes enlazadas antes de tocar nada."
+        },
+        "incompleto": { "type": "boolean" },
+        "autor_leido": { "type": "boolean" },
+        "comunidad_leida": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "lineas": {
+      "type": "array",
+      "maxItems": 30,
+      "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+    }
+  }
+}

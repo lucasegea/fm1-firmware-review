@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "comment": "Curated read list (S-2). A host matches by exact name or by dot-boundary subdomain of an entry. The user's own link host is the only dynamic entry and is NOT stored here. Class 'comunidad' is empty in v1, so comunidad_leida is structurally false and INSTALAR is unreachable (D-19, S-11).",
+  "classes": {
+    "autor": ["github.com", "githubusercontent.com"],
+    "comunidad": []
+  }
+}

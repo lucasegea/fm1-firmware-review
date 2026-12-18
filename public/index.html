@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Revisor de firmware para la M-VAVE FM-1</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <main id="app" data-state="form">
+    <header>
+      <h1>¿Es seguro instalar ese firmware en tu FM-1?</h1>
+      <p>Pegá tu propia clave de API, escribí el nombre del firmware o un enlace, y un agente lo investiga y te da un veredicto con fuentes. Es una investigación, no una instrucción de flashear.</p>
+    </header>
+
+    <section id="form-view" aria-labelledby="form-title">
+      <h2 id="form-title">Nueva revisión</h2>
+      <form id="review-form" autocomplete="off">
+        <div class="field">
+          <label for="provider">Proveedor</label>
+          <select id="provider" name="provider">
+            <option value="deepseek" selected>DeepSeek</option>
+            <option value="anthropic" disabled>Anthropic (próximamente)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="key">Tu clave de API</label>
+          <input id="key" name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          <p class="hint">Es una clave de API de la consola del proveedor. Las fichas de suscripción (como las de Claude) no sirven. La clave viaja a este servicio solo para esta revisión y no se guarda en el servidor.</p>
+          <div class="inline">
+            <input id="remember" name="remember" type="checkbox">
+            <label for="remember">Recordar en este navegador</label>
+            <button id="forget" type="button" class="secondary">Olvidar</button>
+          </div>
+          <p id="remember-note" class="hint" hidden>La clave se guarda en texto plano en este navegador y la puede leer cualquier script de este sitio; borrar los datos del sitio la elimina.</p>
+        </div>
+
+        <div class="field">
+          <label for="firmware">Firmware o enlace</label>
+          <input id="firmware" name="firmware" type="text" maxlength="200" required placeholder="SHRUB 1.07 o https://github.com/...">
+        </div>
+
+        <details class="unit">
+          <summary>Tu unidad (opcional)</summary>
+          <p class="hint">Si lo completás, el agente lo tiene en cuenta. Si lo dejás vacío, la revisión funciona igual.</p>
+          <div class="field">
+            <label for="unit-firmware">Firmware actual</label>
+            <input id="unit-firmware" name="unit-firmware" type="text" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="unit-flash">Chip de flash</label>
+            <input id="unit-flash" name="unit-flash" type="text" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="unit-model">FCC ID o modelo</label>
+            <input id="unit-model" name="unit-model" type="text" maxlength="200">
+          </div>
+        </details>
+
+        <button id="submit" type="submit">Revisar</button>
+      </form>
+    </section>
+
+    <div id="import-view" class="import">
+      <input id="import-file" type="file" accept="application/json,.json">
+      <label for="import-file" class="button secondary">Importar un resultado (.json)</label>
+    </div>
+
+    <div id="import-error" class="banner banner-error" role="alert" hidden></div>
+    <div id="error-box" class="banner banner-error" role="alert" hidden></div>
+
+    <section id="loading-view" aria-live="polite" hidden>
+      <h2>Investigando…</h2>
+      <ol id="progress-list"></ol>
+      <button id="cancel" type="button" class="secondary">Cancelar</button>
+    </section>
+
+    <section id="result-view" aria-label="Resultado" hidden>
+      <div id="result-root"></div>
+      <div id="downloads" class="downloads">
+        <button id="download-md" type="button">Descargar informe (.md)</button>
+        <button id="download-json" type="button">Descargar plan (.json)</button>
+      </div>
+      <div id="raw-views">
+        <details>
+          <summary>Ver el informe en markdown</summary>
+          <pre id="raw-md"></pre>
+        </details>
+        <details>
+          <summary>Ver el plan en JSON</summary>
+          <pre id="raw-json"></pre>
+        </details>
+      </div>
+      <button id="again" type="button" class="secondary">Nueva revisión</button>
+    </section>
+
+    <footer>
+      <p>Este servicio no guarda nada de tus revisiones. Las fuentes enlazadas son la base del veredicto: revisalas antes de tocar tu equipo.</p>
+    </footer>
+  </main>
+</body>
+</html>

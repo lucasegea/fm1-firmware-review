@@ -1,0 +1,36 @@
+{
+  "firmware": "SHRUB 1.07",
+  "veredicto": "INSTALAR CON CUIDADO",
+  "nota": "El autor publicó el firmware y las notas de la versión, pero no pude leer ninguna comunidad. Instalalo solo si tenés cómo volver atrás.",
+  "instalador": "Usá el instalador oficial que publica el autor en su página de releases.",
+  "rescate": "Si no arranca, repetí la instalación con el modo de recuperación que describe el autor.",
+  "antes": [
+    { "texto": "Leé las notas de la versión del autor.", "url": "https://github.com/example/shrub/releases/tag/v1.07" },
+    { "texto": "Anotá la versión que tenés instalada ahora.", "url": "" }
+  ],
+  "durante": [
+    "No desenchufes nada hasta que el instalador diga que terminó.",
+    "Esperá la reconexión del dispositivo sin tocar los botones."
+  ],
+  "despues": [
+    "Verificá que la versión nueva figure en la pantalla de información.",
+    "Probá los presets que más usás."
+  ],
+  "si_falla": [
+    "Repetí el proceso desde el modo de recuperación.",
+    "Pedí ayuda en el repositorio del autor con el mensaje de error exacto."
+  ],
+  "web": {
+    "schema_version": 1,
+    "revisado": "2026-12-17T12:00:00Z",
+    "proveedor": "deepseek",
+    "fuentes": [
+      { "titulo": "Release v1.07 (repositorio del autor)", "url": "https://github.com/example/shrub/releases/tag/v1.07" }
+    ],
+    "fuentes_descartadas": [],
+    "aviso": "Esto es una investigación, no una instrucción de flashear. Puede estar incompleta o equivocada. Vos decidís y asumís el riesgo: revisá las fuentes enlazadas antes de tocar nada.",
+    "incompleto": false,
+    "autor_leido": true,
+    "comunidad_leida": false
+  }
+}

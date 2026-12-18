@@ -1,0 +1,5 @@
+{
+  "unverified": true,
+  "note": "UNVERIFIED, from memory: Claude subscription OAuth tokens start with sk-ant-oat. API keys from the console start with sk-ant-api. Re-check against Anthropic docs when the Anthropic adapter lands (D-2, AC17).",
+  "prefixes": ["sk-ant-oat"]
+}
